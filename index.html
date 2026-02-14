@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برای پانیذِ من ❤️</title>
+    
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Page 1: Welcome Screen -->
+    <section id="page1" class="page active">
+        <div class="content-wrapper">
+            <div class="teddy-container">
+                <i class="fas fa-heart teddy-heart"></i>
+                <span class="teddy-emoji">🧸</span>
+            </div>
+            
+            <h1 class="main-title">
+                <i class="fas fa-heart pulse-icon"></i>
+                پانیذِ من...
+            </h1>
+            
+            <p class="subtitle type-text">
+                این سایت فقط برای تو ساخته شده<br>
+                برای عشقی که دنیای منو قشنگ‌تر کرد ❤️
+            </p>
+            
+            <button class="btn-kiss" onclick="goToPage(2)">
+                <i class="fas fa-kiss-wink-heart"></i>
+                یه بوس بده بریم تو
+                <i class="fas fa-kiss-wink-heart"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 2: Our Memories -->
+    <section id="page2" class="page">
+        <div class="content-wrapper">
+            <h2 class="section-title">
+                <i class="fas fa-images"></i>
+                خاطرات ما
+                <i class="fas fa-heart heartbeat-icon"></i>
+            </h2>
+            
+            <div class="memories-slider">
+                <div class="memory-card" data-index="0">
+                    <div class="memory-image" style="background: linear-gradient(135deg, #ff6b9d 0%, #ffc3a0 100%);">
+                        <i class="fas fa-calendar-heart memory-icon"></i>
+                        <div class="memory-overlay">
+                            <i class="fas fa-kiss kiss-overlay"></i>
+                        </div>
+                    </div>
+                    <div class="memory-content">
+                        <h3><i class="fas fa-heart"></i> ۱۳ فروردین ۱۴۰۴</h3>
+                        <p>از این روز، من دیگه فقط علیرضا نبودم... عشقت شدم 💕</p>
+                    </div>
+                </div>
+
+                <div class="memory-card" data-index="1">
+                    <div class="memory-image luna-park">
+                        <i class="fas fa-ferris-wheel memory-icon"></i>
+                        <div class="memory-overlay">
+                            <i class="fas fa-kiss kiss-overlay"></i>
+                        </div>
+                    </div>
+                    <div class="memory-content">
+                        <h3><i class="fas fa-heart"></i> اولین قرار - لونا پارک</h3>
+                        <p>خنده‌هات از همه بازی‌ها قشنگ‌تر بود 🎡</p>
+                    </div>
+                </div>
+
+                <div class="memory-card" data-index="2">
+                    <div class="memory-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-kiss-beam memory-icon"></i>
+                        <div class="memory-overlay">
+                            <i class="fas fa-kiss kiss-overlay"></i>
+                        </div>
+                    </div>
+                    <div class="memory-content">
+                        <h3><i class="fas fa-heart"></i> اولین بوس - شهریور ۱۴۰۴</h3>
+                        <p>اون لحظه زمان وایستاد... 💋</p>
+                    </div>
+                </div>
+
+                <div class="memory-card" data-index="3">
+                    <div class="memory-image birthday">
+                        <i class="fas fa-birthday-cake memory-icon"></i>
+                        <div class="memory-overlay">
+                            <i class="fas fa-kiss kiss-overlay"></i>
+                        </div>
+                    </div>
+                    <div class="memory-content">
+                        <h3><i class="fas fa-heart"></i> تولد من - عمارت والا</h3>
+                        <p>دیدن ذوقت، بهترین کادوی عمرم بود 🎂</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-dots">
+                <span class="dot active" onclick="goToSlide(0)"></span>
+                <span class="dot" onclick="goToSlide(1)"></span>
+                <span class="dot" onclick="goToSlide(2)"></span>
+                <span class="dot" onclick="goToSlide(3)"></span>
+            </div>
+
+            <button class="btn-next" onclick="goToPage(3)">
+                <i class="fas fa-arrow-left"></i>
+                ادامه
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 3: Quiz -->
+    <section id="page3" class="page">
+        <div class="content-wrapper">
+            <h2 class="section-title">
+                <i class="fas fa-lock"></i>
+                کوییز عاشقانه رمزی
+                <i class="fas fa-heart heartbeat-icon"></i>
+            </h2>
+            
+            <p class="quiz-intro">برای ادامه باید جواب بدی شیطون 😌</p>
+            
+            <div class="quiz-container" id="quizContainer">
+                <div class="quiz-question active" data-question="0">
+                    <h3><i class="fas fa-calendar-check"></i> تاریخ آشنایی‌مون؟</h3>
+                    <input type="text" class="quiz-input" placeholder="مثلاً: ۱۳ فروردین ۱۴۰۴" data-answer="13 فروردین 1404|۱۳ فروردین ۱۴۰۴">
+                    <button class="btn-check" onclick="checkAnswer(0)">
+                        <i class="fas fa-check"></i> چک کن
+                    </button>
+                    <p class="quiz-feedback"></p>
+                </div>
+
+                <div class="quiz-question" data-question="1">
+                    <h3><i class="fas fa-location-dot"></i> اولین قرارمون کجا بود؟</h3>
+                    <input type="text" class="quiz-input" placeholder="کجا بودیم؟" data-answer="لونا پارک|لوناپارک|luna park">
+                    <button class="btn-check" onclick="checkAnswer(1)">
+                        <i class="fas fa-check"></i> چک کن
+                    </button>
+                    <p class="quiz-feedback"></p>
+                </div>
+
+                <div class="quiz-question" data-question="2">
+                    <h3><i class="fas fa-kiss"></i> اولین بوسه‌مون کی بود؟</h3>
+                    <input type="text" class="quiz-input" placeholder="کدوم ماه؟" data-answer="شهریور 1404|شهریور ۱۴۰۴|شهریور">
+                    <button class="btn-check" onclick="checkAnswer(2)">
+                        <i class="fas fa-check"></i> چک کن
+                    </button>
+                    <p class="quiz-feedback"></p>
+                </div>
+
+                <div class="quiz-question" data-question="3">
+                    <h3><i class="fas fa-music"></i> آهنگی که باهاش یاد هم می‌افتیم؟</h3>
+                    <input type="text" class="quiz-input" placeholder="اسم آهنگ" data-answer="شاخه نبات|شاخه‌نبات">
+                    <button class="btn-check" onclick="checkAnswer(3)">
+                        <i class="fas fa-check"></i> چک کن
+                    </button>
+                    <p class="quiz-feedback"></p>
+                </div>
+
+                <div class="quiz-question" data-question="4">
+                    <h3><i class="fas fa-baby"></i> اسم بچه‌مون؟ 👶</h3>
+                    <input type="text" class="quiz-input" placeholder="اسم فرشته کوچولومون" data-answer="دیار">
+                    <button class="btn-check" onclick="checkAnswer(4)">
+                        <i class="fas fa-check"></i> چک کن
+                    </button>
+                    <p class="quiz-feedback"></p>
+                </div>
+
+                <div class="quiz-question" data-question="5">
+                    <h3><i class="fas fa-key"></i> منو با چی صدا می‌زنی که فقط خودمون می‌دونیم؟</h3>
+                    <input type="text" class="quiz-input" placeholder="اسم مخصوص من..." data-answer="خوشگله خالو|خوشگل خالو">
+                    <button class="btn-check" onclick="checkAnswer(5)">
+                        <i class="fas fa-check"></i> چک کن
+                    </button>
+                    <p class="quiz-feedback"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 4: Your Interests -->
+    <section id="page4" class="page">
+        <div class="content-wrapper">
+            <h2 class="section-title">
+                <i class="fas fa-sparkles"></i>
+                 عاشقتم پانیذ من
+                <i class="fas fa-heart heartbeat-icon"></i>
+            </h2>
+            
+            
+
+            <div class="love-message">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p>
+                    دوست دارم وقتی ذوق می‌کنی،<br>
+                    می‌خندی و بچه‌گونه حرف می‌زنی...<br>
+                    اون موقع بیشتر عاشقت می‌شم 💕
+                </p>
+                <i class="fas fa-quote-left quote-icon"></i>
+            </div>
+
+            <button class="btn-next" onclick="goToPage(5)">
+                <i class="fas fa-arrow-left"></i>
+                ادامه
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 5: Our Future -->
+    <section id="page5" class="page">
+        <div class="content-wrapper">
+            <h2 class="section-title">
+                <i class="fas fa-star"></i>
+                آینده‌مون
+                <i class="fas fa-heart heartbeat-icon"></i>
+            </h2>
+            
+            <div class="future-timeline">
+                <div class="future-card">
+                    <i class="fas fa-plane-departure future-icon"></i>
+                    <h3>سفر رویایی</h3>
+                    <p>ترکیه یا کیش... کنار هم ✈️</p>
+                </div>
+
+                <div class="future-card">
+                    <i class="fas fa-user-shield future-icon"></i>
+                    <h3>تموم شدن سربازی</h3>
+                    <p>دیگه جدایی نداریم 🪖</p>
+                </div>
+
+                <div class="future-card">
+                    <i class="fas fa-ring future-icon"></i>
+                    <h3>ازدواج</h3>
+                    <p>همیشه کنار هم 💍</p>
+                </div>
+
+                <div class="future-card">
+                    <i class="fas fa-baby-carriage future-icon"></i>
+                    <h3>دیار کوچولو</h3>
+                    <p>فرشته‌مون 👶❤️</p>
+                </div>
+            </div>
+
+            <div class="future-message">
+                <i class="fas fa-heart-circle-check"></i>
+                <p>
+                    من آینده رو فقط با تو می‌خوام<br>
+                    کنار هم... همیشه 💕
+                </p>
+            </div>
+
+            <button class="btn-next" onclick="goToPage(6)">
+                <i class="fas fa-arrow-left"></i>
+                ادامه
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 6: Love Letter -->
+    <section id="page6" class="page">
+        <div class="content-wrapper">
+            <div class="letter-container">
+                <i class="fas fa-envelope-open letter-icon"></i>
+                
+                <h2 class="section-title">
+                    <i class="fas fa-heart"></i>
+                    نامه عاشقانه
+                    <i class="fas fa-heart"></i>
+                </h2>
+                
+                <div class="letter-content" id="letterContent">
+                    <p class="letter-text"></p>
+                </div>
+
+                <div class="letter-signature">
+                    <p>با عشق،<br>علیرضا  ❤️</p>
+                </div>
+            </div>
+
+            <button class="btn-next btn-special" onclick="goToPage(7)">
+                <i class="fas fa-gift"></i>
+                سورپرایز نهایی
+                <i class="fas fa-gift"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 7: Final Surprise -->
+    <section id="page7" class="page">
+        <div class="content-wrapper">
+            <div class="surprise-container">
+                <div class="teddy-love">
+                    <span class="teddy-big">🧸</span>
+                    <i class="fas fa-heart heart-between"></i>
+                    <span class="teddy-big">💕</span>
+                </div>
+
+                <h2 class="final-title">
+                    همه چیز برای تو پانیذ جون ❤️
+                </h2>
+
+                <button class="btn-final-kiss" onclick="finalKiss()">
+                    <i class="fas fa-kiss-wink-heart"></i>
+                    بوس نهایی
+                    <i class="fas fa-kiss-wink-heart"></i>
+                </button>
+
+                <div class="final-message" id="finalMessage">
+                    <i class="fas fa-heart-pulse"></i>
+                    <h3>دوستت دارم پانیذ...</h3>
+                    <p>خیلی خیلی خیلی ❤️</p>
+                    <i class="fas fa-infinity"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kiss Rain Animation Container -->
+    <div class="kiss-rain" id="kissRain"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,775 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --valentine-red: #ff1744;
+    --soft-pink: #ff6b9d;
+    --cream-white: #fff8f0;
+    --gold: #ffd700;
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --gradient-valentine: linear-gradient(135deg, #ff6b9d 0%, #ffc3a0 100%);
+}
+
+body {
+    font-family: 'Vazirmatn', 'Dana', sans-serif;
+    direction: rtl;
+    background: var(--gradient-valentine);
+    overflow-x: hidden;
+    color: #333;
+}
+
+/* Floating Hearts Background */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Page Structure */
+.page {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.page.active {
+    display: flex;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-wrapper {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Page 1: Welcome */
+.teddy-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+.teddy-emoji {
+    font-size: 8rem;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+}
+
+.teddy-heart {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    color: var(--valentine-red);
+    font-size: 3rem;
+    animation: heartbeat 1.5s ease infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.2);
+    }
+    50% {
+        transform: scale(1);
+    }
+}
+
+.main-title {
+    font-size: 3.5rem;
+    color: var(--valentine-red);
+    margin: 1rem 0;
+    text-shadow: 2px 2px 10px rgba(255, 107, 157, 0.3);
+}
+
+.pulse-icon {
+    animation: pulse 2s ease infinite;
+    margin: 0 0.5rem;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+    }
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: #fff;
+    line-height: 2.5;
+    margin: 2rem 0;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+.type-text {
+    overflow: hidden;
+    white-space: pre-wrap;
+}
+
+/* Buttons */
+.btn-kiss, .btn-next, .btn-check, .btn-final-kiss, .btn-special {
+    background: var(--valentine-red);
+    color: white;
+    border: none;
+    padding: 1.5rem 3rem;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.4);
+    transition: all 0.3s ease;
+    font-family: 'Vazirmatn', sans-serif;
+    font-weight: 600;
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-kiss:hover, .btn-next:hover, .btn-check:hover, .btn-final-kiss:hover, .btn-special:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(255, 23, 68, 0.6);
+}
+
+.btn-kiss:active, .btn-next:active, .btn-check:active, .btn-final-kiss:active, .btn-special:active {
+    transform: scale(0.95);
+}
+
+.btn-special {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    animation: rainbow 3s ease infinite;
+}
+
+@keyframes rainbow {
+    0%, 100% {
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        filter: hue-rotate(30deg);
+    }
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 2.5rem;
+    color: var(--valentine-red);
+    margin-bottom: 3rem;
+    text-shadow: 2px 2px 10px rgba(255, 107, 157, 0.3);
+}
+
+.heartbeat-icon {
+    animation: heartbeat 1.5s ease infinite;
+    margin: 0 0.5rem;
+}
+
+/* Page 2: Memories */
+.memories-slider {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+.memories-slider::-webkit-scrollbar {
+    height: 8px;
+}
+
+.memories-slider::-webkit-scrollbar-thumb {
+    background: var(--valentine-red);
+    border-radius: 10px;
+}
+
+.memory-card {
+    min-width: 350px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    scroll-snap-align: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.memory-card:hover {
+    transform: translateY(-10px);
+}
+
+.memory-image {
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.memory-image.luna-park {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.memory-image.birthday {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.memory-icon {
+    font-size: 5rem;
+    color: white;
+    opacity: 0.9;
+}
+
+.memory-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 23, 68, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.memory-card:hover .memory-overlay {
+    opacity: 1;
+}
+
+.kiss-overlay {
+    font-size: 6rem;
+    color: white;
+    animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.memory-content {
+    padding: 2rem;
+    background: var(--cream-white);
+}
+
+.memory-content h3 {
+    color: var(--valentine-red);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.memory-content p {
+    color: #666;
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: var(--valentine-red);
+    transform: scale(1.3);
+}
+
+/* Page 3: Quiz */
+.quiz-intro {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.quiz-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.quiz-question {
+    display: none;
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-question.active {
+    display: block;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.quiz-question h3 {
+    color: var(--valentine-red);
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+}
+
+.quiz-input {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.3rem;
+    border: 3px solid var(--soft-pink);
+    border-radius: 15px;
+    font-family: 'Vazirmatn', sans-serif;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.3s ease;
+}
+
+.quiz-input:focus {
+    outline: none;
+    border-color: var(--valentine-red);
+}
+
+.quiz-feedback {
+    font-size: 1.3rem;
+    margin-top: 1rem;
+    font-weight: 600;
+    min-height: 2rem;
+}
+
+.quiz-feedback.correct {
+    color: #4caf50;
+}
+
+.quiz-feedback.wrong {
+    color: #f44336;
+}
+
+/* Page 4: Interests */
+.interests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.interest-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.interest-card:hover {
+    transform: translateY(-10px) rotate(2deg);
+}
+
+.interest-icon {
+    font-size: 4rem;
+    color: var(--valentine-red);
+    margin-bottom: 1rem;
+    animation: bounce 2s ease infinite;
+}
+
+.interest-card h3 {
+    color: var(--valentine-red);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.interest-value {
+    color: #666;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.love-message {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+    margin: 2rem 0;
+}
+
+.love-message p {
+    font-size: 1.5rem;
+    line-height: 2.5;
+    color: #555;
+}
+
+.quote-icon {
+    color: var(--soft-pink);
+    font-size: 2rem;
+    opacity: 0.3;
+}
+
+/* Page 5: Future */
+.future-timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.future-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.future-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-valentine);
+}
+
+.future-card:hover {
+    transform: scale(1.05);
+}
+
+.future-icon {
+    font-size: 4rem;
+    color: var(--valentine-red);
+    margin-bottom: 1.5rem;
+    animation: pulse 2s ease infinite;
+}
+
+.future-card h3 {
+    color: var(--valentine-red);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.future-card p {
+    color: #666;
+    font-size: 1.3rem;
+}
+
+.future-message {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    margin: 2rem 0;
+}
+
+.future-message i {
+    font-size: 3rem;
+    color: var(--valentine-red);
+    margin-bottom: 1rem;
+}
+
+.future-message p {
+    font-size: 1.8rem;
+    line-height: 2.5;
+    color: #555;
+}
+
+/* Page 6: Letter */
+.letter-container {
+    background: white;
+    padding: 4rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.letter-icon {
+    font-size: 5rem;
+    color: var(--valentine-red);
+    margin-bottom: 2rem;
+    animation: bounce 2s ease infinite;
+}
+
+.letter-content {
+    margin: 3rem 0;
+    min-height: 200px;
+}
+
+.letter-text {
+    font-size: 1.8rem;
+    line-height: 2.8;
+    color: #555;
+    text-align: right;
+}
+
+.letter-signature {
+    margin-top: 3rem;
+    font-size: 1.5rem;
+    color: var(--valentine-red);
+    font-weight: 600;
+}
+
+/* Page 7: Final Surprise */
+.surprise-container {
+    text-align: center;
+}
+
+.teddy-love {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.teddy-big {
+    font-size: 10rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.heart-between {
+    font-size: 6rem;
+    color: var(--valentine-red);
+    animation: heartbeat 1.5s ease infinite;
+}
+
+.final-title {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 3rem;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-final-kiss {
+    font-size: 2rem;
+    padding: 2rem 4rem;
+}
+
+.final-message {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    margin-top: 3rem;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.5s ease;
+}
+
+.final-message.show {
+    opacity: 1;
+    transform: scale(1);
+    animation: finalReveal 1s ease;
+}
+
+@keyframes finalReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.final-message i:first-child {
+    font-size: 4rem;
+    color: var(--valentine-red);
+    margin-bottom: 1rem;
+}
+
+.final-message h3 {
+    font-size: 2.5rem;
+    color: var(--valentine-red);
+    margin: 1rem 0;
+}
+
+.final-message p {
+    font-size: 1.8rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.final-message i:last-child {
+    font-size: 3rem;
+    color: var(--valentine-red);
+    margin-top: 1rem;
+}
+
+/* Kiss Rain Animation */
+.kiss-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.3rem;
+    }
+
+    .teddy-emoji {
+        font-size: 5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .memory-card {
+        min-width: 280px;
+    }
+
+    .btn-kiss, .btn-next, .btn-check {
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+    }
+
+    .interests-grid, .future-timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .letter-container {
+        padding: 2rem;
+    }
+
+    .letter-text {
+        font-size: 1.4rem;
+    }
+
+    .teddy-big {
+        font-size: 6rem;
+    }
+
+    .final-title {
+        font-size: 2rem;
+    }
+
+    .quiz-question {
+        padding: 2rem;
+    }
+
+    .quiz-question h3 {
+        font-size: 1.4rem;
+    }
+
+    .quiz-input {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page {
+        padding: 1rem;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .memory-card {
+        min-width: 250px;
+    }
+
+    .memory-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .memory-content p {
+        font-size: 1rem;
+    }
+
+    .interest-value {
+        font-size: 1.4rem;
+    }
+
+    .love-message p {
+        font-size: 1.2rem;
+    }
+
+    .teddy-big {
+        font-size: 4rem;
+    }
+
+    .heart-between {
+        font-size: 3rem;
+    }
+}
